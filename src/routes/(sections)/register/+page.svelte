@@ -54,8 +54,16 @@
 								.join(' and ')}:
 						</p>
 						<p>
-							<script>(function(t,e,s,n){var o,a,c;t.SMCX=t.SMCX||[],e.getElementById(n)||(o=e.getElementsByTagName(s),a=o[o.length-1],c=e.createElement(s),c.type="text/javascript",c.async=!0,c.id=n,c.src="https://widget.surveymonkey.com/collect/website/js/tRaiETqnLgj758hTBazgdxT9uz_2FKrv8w41BdXiBiZ1s3DglLrPIOF7QvcMUdeEGa.js",a.parentNode.insertBefore(c,a))})(window,document,"script","smcx-sdk");</script>
+							<a
+								class="btn btn-sm preset-outlined-primary-200-800 variant-filled-primary"
+								href={registration.website}>Register</a
+							>
+							
 						</p>
+						<div class="body-background-color">
+							<iframe data-tally-src="https://tally.so/embed/RW49op?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="657" frameborder="0" marginheight="0" marginwidth="0" title="Warren Pugh 10th Annual Tournament"></iframe>
+							<script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){try{/^https?:$/.test(new URL(e.dataset.tallySrc,d.baseURI).protocol)&&(e.src=e.dataset.tallySrc)}catch(r){}}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
+						</div>
 						or by emailing
 						<a class="text-primary-500" href={emailHref}>{registration.email}</a>.
 
