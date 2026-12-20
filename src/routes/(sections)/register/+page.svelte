@@ -1,9 +1,28 @@
-<script>
-	const current_tournament = true;
-	const tournament = {};
+<script lang="ts">
+	import { currentTournament } from '$lib/currentTournament';
+
+	const event = currentTournament.tournament;
+	const registration = currentTournament.registration;
+	const ordinalSuffix = (value: number) => {
+		const lastTwoDigits = value % 100;
+		if (lastTwoDigits >= 11 && lastTwoDigits <= 13) return 'th';
+		return ['th', 'st', 'nd', 'rd'][value % 10] ?? 'th';
+	};
+	const ordinal = `${event.ordinal}${ordinalSuffix(event.ordinal)}`;
+	const status = event.status.charAt(0).toUpperCase() + event.status.slice(1);
+	const deadline = new Intl.DateTimeFormat('en-US', {
+		dateStyle: 'long',
+		timeZone: 'UTC'
+	}).format(new Date(`${registration.deadline}T00:00:00Z`));
+	const registrationUrl = new URL(registration.website);
+	const emailHref = `mailto:${registration.email}?subject=${encodeURIComponent(
+		event.name
+	)}&body=${encodeURIComponent(registration.fields.map((field) => `${field}:`).join('\n'))}`;
+	const sponsors = event.sponsor;
+	const foodPantry = sponsors.find((sponsor) => sponsor.toLowerCase().includes('food pantry'));
 </script>
 
-{#if current_tournament}
+{#if registration.required}
 	<div class="items-top container mx-auto flex h-full justify-center">
 		<div class="flex flex-col items-center space-y-10">
 			<h2 class="h2 text-center">Register Now!</h2>
@@ -12,47 +31,55 @@
 					<!-- <img {src} class="bg-black/50 aspect-[21/9]" alt="kids/playing" /> -->
 				</header>
 				<div class="space-y-4 p-4">
-					<h6 class="h6" data-toc-ignore>9th Warren Pugh Memorial K-12 Chess Tournament</h6>
+					<h6 class="h6" data-toc-ignore>{ordinal} {event.name}</h6>
 
 					<article class="text-center">
-						<p class="text-primary-400">March 7, 2026</p>
-						<p>Logan Library 285 N Main St. Logan, UT</p>
+						<p class="text-primary-400">{event.date_label}</p>
+						<p>{status}</p>
+						<p>
+							{event.location.name}
+							{event.location.address}, {event.location.city},
+							{event.location.state}
+							{event.location.postal_code}
+						</p>
 						<p><small>not a library sponsored activity</small></p>
 					</article>
 					<article>
 						<p>
-							Registration is free<sup>1</sup> and closes February 28, 2026
+							Registration is {event.entry_fee.label.toLowerCase()} and closes {deadline}.
 						</p>
-						<p>You can register:</p>
-						<ul>
-							<li>
-								<a
-									class="btn btn-sm preset-outlined-primary-200-800 variant-filled-primary"
-									href="https://forms.gle/jev5oQsUTHnuFCGY9">Elementary</a
-								>
-							</li>
-							<li>or</li>
-							<li>
-								<a
-									class="btn btn-sm preset-outlined-primary-200-800 variant-filled-primary"
-									href="https://forms.gle/t5CrbxMMsKhVYsKh7">Secondary</a
-								>
-							</li>
-						</ul>
-						or by emailing<a
-							class="text-primary-500"
-							href="mailto:bruce@cachechess.com?subject=7th%20Warren%20Pugh%20Memorial%20K-12%20Chess%20Tournament&body=Full%20name%3A%0ABirthdate%3A%0AGrade%3A%0AAddress%3A%0APhone%20Number%3A"
-							>bruce@cachechess.com</a
-						>.
+						<p>
+							Pre-register for {currentTournament.format.sections
+								.map((section) => section.name)
+								.join(' and ')}:
+						</p>
+						<p>
+							<a
+								class="btn btn-sm preset-outlined-primary-200-800 variant-filled-primary"
+								href={registration.website}>{registrationUrl.host.replace(/^www\./, '')}</a
+							>
+						</p>
+						or by emailing
+						<a class="text-primary-500" href={emailHref}>{registration.email}</a>.
 
-						<p>There will <strong>not</strong> be on site registration</p>
+						{#if !registration.onsite_registration_available}
+							<p>There will <strong>not</strong> be on-site registration.</p>
+						{/if}
 					</article>
 					<article>
-						This event is generously sponsored by <a
-							class="text-primary-500"
-							href="https://www.cvmrotary.org/">Cache Valley Morning Rotary</a
-						>
+						This event is generously sponsored by
+						{#each sponsors as sponsor, index (index)}
+							{#if index > 0}{index === sponsors.length - 1 ? ' and ' : ', '}{/if}
+							{#if sponsor === 'CVMR'}
+								<a class="text-primary-500" href="https://www.cvmrotary.org/">{sponsor}</a>
+							{:else}
+								{sponsor}
+							{/if}
+						{/each}
 					</article>
+					<p>
+						Please arrive at {event.schedule.arrival_label} and bring {event.schedule.required_donation.toLowerCase()}.
+					</p>
 				</div>
 
 				<hr class="opacity-50" />
@@ -60,18 +87,17 @@
 					<div class="flex items-center justify-between">
 						<p>
 							<small
-								>While registration is free, we strongly suggest that you donate to <a
+								>We strongly suggest that you donate to <a
 									class="text-primary-500"
-									href="https://cachefood.org/">Cache Community Food Pantry</a
+									href="https://cachefood.org/">{foodPantry}</a
 								>.</small
 							>
 						</p>
 						&nbsp;
 						<p>
 							<small
-								>You can bring a can of food to the event or <a
-									class="text-primary-500"
-									href="https://cachefood.org/donate">donate directly.</a
+								>You can also <a class="text-primary-500" href="https://cachefood.org/donate"
+									>donate directly.</a
 								></small
 							>
 						</p>

@@ -1,0 +1,116 @@
+tournament:
+  ordinal: 10
+  name: "Warren Pugh Memorial Cache Valley Closed Scholastic K-12 Chess Tournament"
+  date: "2027-01-16"
+  date_label: "Sat Jan 16, 2027"
+  status: "combined Elementary and Secondary tournament"
+  entry_fee:
+    amount: 0
+    label: "Free"
+    condition: "Pre-registration is required"
+  sponsor:
+    - "CVMR"
+    - "The Food Pantry"
+  location:
+    name: "Logan Library"
+    address: "285 N Main St"
+    city: "Logan"
+    state: "UT"
+    postal_code: "84321"
+  schedule:
+    arrival_time: "13:00"
+    arrival_label: "1 PM"
+    required_donation: "One can of food"
+
+registration:
+  required: true
+  onsite_registration_available: false
+  deadline: "2027-01-13"
+  website: "https://cachechess.com"
+  email: "Minkman5052@yahoo.com"
+  fields:
+    - "Full name"
+    - "Birthdate"
+    - "Grade"
+    - "Address"
+    - "Text phone number"
+  round_1_note: "If there is a forfeit in round 1, an unregistered player may be allowed to play in place of the player who forfeited."
+
+format:
+  sections:
+    - name: "K-5 Section"
+      grades:
+        min: "K"
+        max: "5"
+      prizes:
+        per_grade:
+          first:
+            cash: 120
+            trophy: true
+          second:
+            cash: 80
+            trophy: true
+          third:
+            cash: 20
+            trophy: true
+    - name: "6-12 Grade Section"
+      grades:
+        min: "6"
+        max: "12"
+      prizes:
+        per_grade:
+          first:
+            cash: 120
+            trophy: true
+          second:
+            cash: 90
+            trophy: false
+          third:
+            cash: 30
+            trophy: false
+  prize_policy:
+    prizes_awarded_by: "Individual grade"
+    overall_winner_prizes: false
+    grade_prize_fund_may_increase: true
+    grade_prize_fund_increase_condition: "More than 5 players"
+  time_control:
+    minutes_per_game: 30
+    chess_clocks_required: true
+  rounds:
+    all_rounds_required_for_prizes: true
+
+rules:
+  - "You must pre-register to play. If there is a forfeit in round 1, the tournament director may allow someone to play in place of the forfeiting player."
+  - "In order to win prize money or a trophy, you must play all rounds."
+  - "You must have lived in Cache Valley sometime in your life and be able to prove it."
+  - "USCF rules apply, including touch-move, castling, en passant, pawn promotion, and other USCF rules."
+  - "The tournament director's decisions are final."
+  - "No electronic devices or outside help are allowed during games."
+  - "The prize fund of a grade may be increased if the grade has more than 5 players."
+  - "Tie-break system may be used to award trophies and prize money. At the tournament director's discretion, a playoff game may be used if time allows."
+  - "Every player who completes all rounds and does not receive prize money or a trophy receives a consolation prize."
+  - "Good sportsmanship is required. A player may be expelled for poor sportsmanship."
+
+forfeits:
+  notification:
+    action: "Notify the tournament director as soon as possible"
+  prior_forfeit_deposit:
+    trigger:
+      tournament: "10th Annual Warren Pugh Memorial Cache Valley K-12 Closed Scholastic Chess Tournament"
+      date: "2027-01-16"
+      condition: "The player forfeited game(s)"
+    amount: 20
+    purpose: "Hold the player's registered place"
+    return_condition: "Returned if the player plays all games"
+    forfeiture_destination: "Food Pantry"
+  future_policy: "Anyone who forfeits in this tournament will receive the same treatment in future tournaments."
+
+tiebreak:
+  prizes: "USCF tie-break system may be used"
+  playoff:
+    allowed: true
+    condition: "At the tournament director's discretion, if time allows"
+
+consolation_prize:
+  eligibility: "Complete all rounds"
+  exclusion: "Does not receive prize money or a trophy"
