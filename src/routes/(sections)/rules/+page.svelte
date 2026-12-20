@@ -5,10 +5,10 @@
 	const timeControl = currentTournament.format.time_control;
 </script>
 
-<article>
-	<header>
-		<h2 class="h2 text-primary-400-600 text-center">Rules for this tournament</h2>
-		<p class="text-center">
+<article class="container mx-auto space-y-6 px-4 py-8 sm:space-y-8 sm:py-12">
+	<header class="mx-auto max-w-2xl space-y-3 text-center">
+		<h2 class="h2 text-primary-400-600">Rules for this tournament</h2>
+		<p class="text-lg">
 			{#if timeControl.chess_clocks_required}
 				All games use chess clocks with {timeControl.minutes_per_game} minutes per game.
 			{:else}
@@ -16,20 +16,17 @@
 			{/if}
 		</p>
 	</header>
-	<div class="card">
-		<section class="space-y-4">
-			<div class="text-token card w-full space-y-4 p-4">
-				<dl class="list-dl">
-					{#each rules as rule, index (index)}
-						<div class="flex p-4">
-							<span class="badge-icon preset-filled-primary-200-800 p-4">{index + 1}</span>
-							<span class="flex-auto">
-								<dt class="text-sm">{rule}</dt>
-							</span>
-						</div>
-					{/each}
-				</dl>
-			</div>
-		</section>
+	<div class="card mx-auto w-full max-w-4xl p-3 sm:p-6">
+		<ol class="divide-surface-200-800 divide-y">
+			{#each rules as rule, index (index)}
+				<li class="flex items-start gap-3 py-4 sm:gap-5 sm:py-5">
+					<span
+						class="preset-filled-primary-200-800 flex size-9 shrink-0 items-center justify-center rounded-full font-semibold sm:size-10"
+						aria-hidden="true">{index + 1}</span
+					>
+					<p class="min-w-0 pt-1 leading-relaxed">{rule}</p>
+				</li>
+			{/each}
+		</ol>
 	</div>
 </article>

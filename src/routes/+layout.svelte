@@ -14,25 +14,31 @@
 	];
 </script>
 
-<div class="grid grid-rows-[auto_1fr_auto]">
+<div class="grid min-h-dvh grid-rows-[auto_1fr_auto]">
 	<!-- Header -->
 	<header>
-		<AppBar>
+		<AppBar
+			toolbarBase="flex flex-col items-center sm:flex-row sm:justify-between"
+			toolbarGap="gap-2 sm:gap-4"
+		>
 			{#snippet lead()}
-				<Navigation.Tile href="{base}/" aspect="aspect-auto">
-					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 80 520 512" class="h-[3em] md:inline">
+				<Navigation.Tile href={`${base}/`} aspect="aspect-auto">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 80 520 512" class="h-10 sm:h-12">
 						<path
 							class="logo"
 							d="M144 16c0-8.8-7.2-16-16-16s-16 7.2-16 16V32H96c-8.8 0-16 7.2-16 16s7.2 16 16 16h16V96H60.2C49.1 96 40 105.1 40 116.2c0 2.5 .5 4.9 1.3 7.3L73.8 208H72c-13.3 0-24 10.7-24 24s10.7 24 24 24h4L60 384H196L180 256h4c13.3 0 24-10.7 24-24s-10.7-24-24-24h-1.8l32.5-84.5c.9-2.3 1.3-4.8 1.3-7.3c0-11.2-9.1-20.2-20.2-20.2H144V64h16c8.8 0 16-7.2 16-16s-7.2-16-16-16H144V16zM48 416L4.8 473.6C1.7 477.8 0 482.8 0 488c0 13.3 10.7 24 24 24H232c13.3 0 24-10.7 24-24c0-5.2-1.7-10.2-4.8-14.4L208 416H48zm288 0l-43.2 57.6c-3.1 4.2-4.8 9.2-4.8 14.4c0 13.3 10.7 24 24 24H488c13.3 0 24-10.7 24-24c0-5.2-1.7-10.2-4.8-14.4L464 416H336zM304 208v51.9c0 7.8 2.8 15.3 8 21.1L339.2 312 337 384H462.5l-3.3-72 28.3-30.8c5.4-5.9 8.5-13.6 8.5-21.7V208c0-8.8-7.2-16-16-16H464c-8.8 0-16 7.2-16 16v16H424V208c0-8.8-7.2-16-16-16H392c-8.8 0-16 7.2-16 16v16H352V208c0-8.8-7.2-16-16-16H320c-8.8 0-16 7.2-16 16zm80 96c0-8.8 7.2-16 16-16s16 7.2 16 16v32H384V304z"
 						/>
 					</svg>
-					<span class="text-surface-900-100 text-center align-bottom md:text-3xl">Cache Chess</span>
+					<span class="text-surface-900-100 text-center text-lg sm:text-2xl">Cache Chess</span>
 				</Navigation.Tile>
 
 				<!-- <House size={20}></House> -->
 			{/snippet}
 			{#snippet trail()}
-				<Navigation.Bar classes="self-end" tilesClasses="justify-self-start">
+				<Navigation.Bar
+					classes="flex-wrap justify-center gap-1 self-end sm:justify-end"
+					tilesClasses="justify-self-start"
+				>
 					{#each links as { label, href, icon }}
 						{@const Icon = icon}
 						<Navigation.Tile {label} {href} selected={page.url.pathname === href}>
@@ -47,7 +53,9 @@
 		</AppBar>
 	</header>
 	<!-- Page -->
-	{@render children()}
+	<main class="w-full">
+		{@render children()}
+	</main>
 	<!-- Footer -->
 	<footer class="border-surface-500/20 border-t-[1px] px-4 py-4 xl:px-0">
 		<div class="container mx-auto flex flex-col items-center justify-between gap-4 xl:flex-row">
