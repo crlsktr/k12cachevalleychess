@@ -26,9 +26,15 @@
 			fetchpriority="high"
 			loading="eager"
 		/>
-		<div class="absolute inset-0 bg-gradient-to-r from-surface-950/95 via-surface-950/75 to-surface-950/20"></div>
-		<div class="relative flex min-h-[32rem] items-center px-6 py-12 md:min-h-[28rem] md:px-12 lg:px-16">
-			<div class="max-w-xl rounded-2xl border border-white/10 bg-surface-950/80 p-6 text-surface-50 shadow-xl backdrop-blur-sm md:p-8">
+		<div
+			class="from-surface-950/95 via-surface-950/75 to-surface-950/20 absolute inset-0 bg-gradient-to-r"
+		></div>
+		<div
+			class="relative flex min-h-[32rem] items-center px-6 py-12 md:min-h-[28rem] md:px-12 lg:px-16"
+		>
+			<div
+				class="bg-surface-950/80 text-surface-50 max-w-xl rounded-2xl border border-white/10 p-6 shadow-xl backdrop-blur-sm md:p-8"
+			>
 				<h2 class="h2 mb-4">We're ready for the 2027 Tournament!</h2>
 				<p class="mb-3">
 					It's been a great year, and we hope you're excited about the 10th Warren Pugh Memorial
@@ -38,13 +44,11 @@
 					This year's tournament will be filled with exciting opportunities, fun new friends, and
 					amazing prizes.
 				</p>
-				<div class="rounded-lg bg-surface-50/10 p-4">
+				<div class="bg-surface-50/10 rounded-lg p-4">
 					<p class="mb-3 text-lg">
 						Join us on {event.date_label} at Logan Public Library starting at 1:00 PM.
 					</p>
-					<a class="btn preset-filled-primary-50-950" href={`${base}/register`}>
-						Register Here!
-					</a>
+					<a class="btn preset-filled-primary-50-950" href={`${base}/register`}> Register Here! </a>
 				</div>
 			</div>
 		</div>

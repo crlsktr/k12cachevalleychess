@@ -40,7 +40,7 @@
 					tilesClasses="justify-self-start"
 				>
 					{#each links as { label, href, icon }}
-						{@const Icon = icon}
+						{const Icon = $derived(icon)}
 						<Navigation.Tile {label} {href} selected={page.url.pathname === href}>
 							<Icon></Icon>
 						</Navigation.Tile>
