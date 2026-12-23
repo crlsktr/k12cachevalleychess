@@ -7,6 +7,10 @@
 	const event = currentTournament.tournament;
 </script>
 
+<svelte:head>
+	<link rel="preload" as="image" href={cover} fetchpriority="high" />
+</svelte:head>
+
 <article>
 	<header class="flex justify-center">
 		<div class="place-content-center p-12 md:inline-block">
@@ -14,11 +18,13 @@
 			<span>Home of the Warren Pugh Chess Tournament</span>
 		</div>
 	</header>
-	<section class="relative isolate min-h-[32rem] overflow-hidden md:min-h-[28rem]">
+	<section class="bg-surface-950 relative isolate min-h-[32rem] overflow-hidden md:min-h-[28rem]">
 		<img
 			class="absolute inset-0 h-full w-full object-cover object-left-top"
 			alt="Child playing chess"
 			src={cover}
+			fetchpriority="high"
+			loading="eager"
 		/>
 		<div class="absolute inset-0 bg-gradient-to-r from-surface-950/95 via-surface-950/75 to-surface-950/20"></div>
 		<div class="relative flex min-h-[32rem] items-center px-6 py-12 md:min-h-[28rem] md:px-12 lg:px-16">
